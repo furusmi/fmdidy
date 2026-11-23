@@ -3,6 +3,7 @@ import struct
 import zstandard
 import hashlib
 import util
+from draw import censor, replace
 
 HEADER_SIZE = 0x20
 IV_OFFSET = 0x08
@@ -22,6 +23,8 @@ def unpack():
         iv = header[IV_OFFSET: IV_OFFSET + 16]
         (table_size,) = struct.unpack_from("<I", header, TABLE_SIZE_OFFSET)
         files = util.decrypt(cgs.read(table_size), iv)
+        didy_paths = util.get_didy()
+        print(didy_paths)
 
         ptr = 0
         while ptr + 1 < len(files):
@@ -52,6 +55,8 @@ def unpack():
                         decompressed_files.append(file_path)
                     
                     output.write(segment)
+            if file_path in didy_paths:
+                censor(outpath) if file_path != "media/cg/sys/title/nitroplus-logo.png" else replace(outpath)
     return decompressed_files
 
 

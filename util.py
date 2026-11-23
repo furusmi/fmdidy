@@ -1,11 +1,10 @@
 import os
-import struct
 import zstandard
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad, unpad
 
 REPACK_IV = b"GayLuigiGayLuigi" # this specific sequence of bytes is vital for repacking, if you change this value it won't work. trust me. 
-AES_KEY = bytes.fromhex('DEADBEEF') # TODO: change
+AES_KEY = bytes.fromhex(open("aes", "r").read().strip())
 
 
 def decrypt(data, iv):
@@ -30,6 +29,15 @@ def list_files(dir):
             filepath = os.path.join(subdir, file_name)
             paths.append(os.path.relpath(filepath, dir).replace("\\", "/"))
     return sorted(paths)
+
+
+def get_didy():
+    paths = []
+    with open("didyahhmedias", "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            paths.append(line.replace("\\", "/"))
+    return paths
 
 
 def clean():
