@@ -10,5 +10,6 @@ def censor(path):
 
 
 def replace(path):
-    image = Image.open("nitroplus-logo.png")
-    image.save(path)
+    image = Image.open("nitroplus-logo.png").convert("RGB")
+    image.save(path, "WEBP", lossless=True, method=6)
+    # 5 hours in x32dbg because the supposed ".png" file used for the logo is really a fucking webp restricted to a 65k buffer

@@ -24,7 +24,6 @@ def unpack():
         (table_size,) = struct.unpack_from("<I", header, TABLE_SIZE_OFFSET)
         files = util.decrypt(cgs.read(table_size), iv)
         didy_paths = util.get_didy()
-        print(didy_paths)
 
         ptr = 0
         while ptr + 1 < len(files):
