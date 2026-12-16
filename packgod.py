@@ -16,7 +16,8 @@ SEGMENT_RECORD_SIZE = struct.calcsize(SEGMENT_RECORD_FORMAT)
 def unpack():
     decompressed_files = []
     output_dir = "cgs_unpacked"
-    with open("cg.npk", "rb") as cgs:
+    os.rename("cg.npk", "cg_old.npk")
+    with open("cg_old.npk", "rb") as cgs:
         if (header := cgs.read(HEADER_SIZE))[:4] != b"NPK3": # i really am this fucking saucy with python
             raise ValueError("weird ass file exception")
         
@@ -60,7 +61,7 @@ def unpack():
 
 
 def repack(decompressed_files):
-    output_path = "cgs_repacked.npk"
+    output_path = "cg.npk"
     dir = "cgs_unpacked"
 
     paths = util.list_files(dir)

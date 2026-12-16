@@ -5,7 +5,7 @@ def censor(path):
     image = Image.open(path)
     draw = ImageDraw.Draw(image)
     censor_area = (0, 0, image.width, image.height)
-    draw.rectangle(censor_area, fill="pink")
+    draw.rectangle(censor_area, fill="black")
     image.save(path)
 
 
