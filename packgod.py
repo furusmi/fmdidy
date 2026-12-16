@@ -56,6 +56,9 @@ def unpack():
                     
                     output.write(segment)
             if file_path in didy_paths:
+                # the below line is extremely shitty for a number of reasons but it's also a one-time use script jackass im not exactly trying to inch out cycles here
+                # PS: VSCode autocomplete stop trying to write my comments for me you middle-managing robo-fuck
+                # this is why i'm switching back to vim
                 censor(outpath) if file_path != "media/cg/sys/title/nitroplus-logo.png" else replace(outpath)
     return decompressed_files
 
